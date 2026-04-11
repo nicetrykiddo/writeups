@@ -9,10 +9,20 @@ function hasDescription(markdown) {
   );
 }
 
+function stripHtmlComments(input) {
+  let previous;
+  let sanitized = input;
+  do {
+    previous = sanitized;
+    sanitized = sanitized.replace(/<!--[\s\S]*?-->/g, '');
+  } while (sanitized !== previous);
+  return sanitized;
+}
+
 export default async ({ github, context, core }) => {
   const pr = context.payload.pull_request;
   const body = pr.body === null ? '' : pr.body;
-  const markdown = body.replace(/<!--[\s\S]*?-->/g, '');
+  const markdown = stripHtmlComments(body);
   const action = context.payload.action;
 
   const isValid =
