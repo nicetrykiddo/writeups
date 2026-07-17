@@ -40,7 +40,7 @@ WHOIS Server
 whois.namecheap.com
 
 Referral URL
-[http://www.namecheap.com](http://www.namecheap.com/)
+http://www.namecheap.com
 ```
 
 `namecheap.com`
